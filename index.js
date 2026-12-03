@@ -23,6 +23,9 @@ app.use((req, res, next) => {
 	console.log(
 		`[${new Date().toLocaleString()}] Request to ${req.originalUrl}`,
 	);
+	console.log(
+		`[${new Date().toLocaleString()}] Request to ${req.originalUrl}`,
+	);
 	next();
 });
 
@@ -49,6 +52,9 @@ io.use((socket, next) => {
 	console.log(
 		`[${new Date().toLocaleString()}] Incoming socket connection: ${socket.id}`,
 	);
+	console.log(
+		`[${new Date().toLocaleString()}] Incoming socket connection: ${socket.id}`,
+	);
 	jwtAuthSocket(socket, next);
 });
 
@@ -57,6 +63,7 @@ socketHandler(io);
 // Start Server
 const PORT = config.PORT;
 server.listen(PORT, "0.0.0.0", () =>
+	console.log(`Server is listening on PORT ${PORT}`),
 	console.log(`Server is listening on PORT ${PORT}`),
 );
 

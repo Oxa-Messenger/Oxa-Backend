@@ -11,6 +11,10 @@
 		"lint": "eslint .",
 		"lint:fix": "eslint . --fix",
 		"format": "prettier --write \"**/*.*\""
+		"dev": "nodemon index.js",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
+		"format": "prettier --write \"**/*.*\""
 	},
 	"keywords": [
 		"chat",
