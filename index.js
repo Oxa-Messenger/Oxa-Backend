@@ -62,8 +62,10 @@ socketHandler(io);
 
 // Start Server
 const PORT = config.PORT;
-server.listen(PORT, "0.0.0.0", () =>
-	console.log(`Server is listening on PORT ${PORT}`),
+server.listen(
+	PORT,
+	"0.0.0.0",
+	() => console.log(`Server is listening on PORT ${PORT}`),
 	console.log(`Server is listening on PORT ${PORT}`),
 );
 

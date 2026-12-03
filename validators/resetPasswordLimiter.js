@@ -7,9 +7,6 @@ const resetPasswordLimiter = rateLimit({
 		const minutes = Math.ceil(
 			(req.rateLimit.resetTime - Date.now()) / 1000 / 60,
 		);
-		const minutes = Math.ceil(
-			(req.rateLimit.resetTime - Date.now()) / 1000 / 60,
-		);
 		res.status(options.statusCode).json({
 			success: false,
 			error: `Too many attempts. Try again in ${minutes} minutes.`,
