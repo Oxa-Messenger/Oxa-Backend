@@ -8,7 +8,7 @@ const deviceInfoSchema = new mongoose.Schema(
 	},
 	{
 		_id: false,
-	}
+	},
 );
 
 module.exports = deviceInfoSchema;

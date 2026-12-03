@@ -14,7 +14,7 @@ router.post("/add", authmiddleware, async (req, res) => {
 		const otherUser = await User.findOne({
 			$or: [
 				{ email: identifier.toLowerCase() },
-				{ username: identifier }
+				{ username: identifier },
 			],
 		});
 
@@ -22,8 +22,11 @@ router.post("/add", authmiddleware, async (req, res) => {
 		if (otherUser._id.equals(req.user._id)) return res.status(400).json();
 
 		// Check if contact already exists in memory
-		const exists = req.user.contact.some(c => c.user.equals(otherUser._id));
-		if (exists) return res.status(409).json({ error: "Contact already exists" });
+		const exists = req.user.contact.some((c) =>
+			c.user.equals(otherUser._id),
+		);
+		if (exists)
+			return res.status(409).json({ error: "Contact already exists" });
 
 		const fallbackAlias = otherUser.email.split("@")[0];
 		const finalAlias = otherUser.username || fallbackAlias;
@@ -34,7 +37,6 @@ router.post("/add", authmiddleware, async (req, res) => {
 		return res.status(201).json({
 			contact: { user: otherUser._id, alias: finalAlias },
 		});
-
 	} catch (err) {
 		console.error("Add contact error:", err);
 		res.status(500).json();
@@ -48,7 +50,9 @@ router.put("/update-alias", authmiddleware, async (req, res) => {
 		if (!alias || !user) return res.status(400).json();
 
 		// Find the contact in the array already loaded in req.user
-		const contact = req.user.contact.find(c => c.user.toString() === user);
+		const contact = req.user.contact.find(
+			(c) => c.user.toString() === user,
+		);
 
 		if (!contact) {
 			return res.status(404).json({ error: "Contact not found" });
@@ -71,10 +75,14 @@ router.delete("/delete", authmiddleware, async (req, res) => {
 		if (!contactId) return res.status(400).json();
 
 		// Check if the contact exists in the local array
-		const contactExists = req.user.contact.some(c => c.user.toString() === contactId);
+		const contactExists = req.user.contact.some(
+			(c) => c.user.toString() === contactId,
+		);
 
 		if (!contactExists) {
-			return res.status(404).json({ error: "Contact not found in your list" });
+			return res
+				.status(404)
+				.json({ error: "Contact not found in your list" });
 		}
 
 		req.user.contact.pull({ user: contactId });

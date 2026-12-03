@@ -18,7 +18,9 @@ app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 
 app.use((req, res, next) => {
-	console.log(`[${new Date().toLocaleString()}] Request to ${req.originalUrl}`);
+	console.log(
+		`[${new Date().toLocaleString()}] Request to ${req.originalUrl}`,
+	);
 	next();
 });
 
@@ -35,7 +37,9 @@ const io = new Server(server, {
 });
 // Socket.IO middleware
 io.use((socket, next) => {
-	console.log(`[${new Date().toLocaleString()}] Incoming socket connection: ${socket.id}`);
+	console.log(
+		`[${new Date().toLocaleString()}] Incoming socket connection: ${socket.id}`,
+	);
 	jwtAuthSocket(socket, next);
 });
 
@@ -44,29 +48,31 @@ require("./socketHandler")(io);
 // Start Server
 const PORT = config.PORT;
 server.listen(PORT, "0.0.0.0", () =>
-	console.log(`Server is listening on PORT ${PORT}`)
+	console.log(`Server is listening on PORT ${PORT}`),
 );
 
 // --- GRACEFUL SHUTDOWN LOGIC ---
-process.on('SIGTERM', () => {
-	console.log('SIGTERM received: Update detected on Render. Shutting down gracefully...');
+process.on("SIGTERM", () => {
+	console.log(
+		"SIGTERM received: Update detected on Render. Shutting down gracefully...",
+	);
 
 	// 1. Close Socket.io connections
 	// This stops new connections and closes existing ones
 	io.close(() => {
-		console.log('Socket.io server closed.');
+		console.log("Socket.io server closed.");
 	});
 
 	// 2. Stop accepting new HTTP requests
 	// The server will wait for existing requests to finish (up to Render's timeout)
 	server.close(() => {
-		console.log('HTTP server closed. Process exiting.');
+		console.log("HTTP server closed. Process exiting.");
 		process.exit(0);
 	});
 
 	// Safety timeout: force exit if server takes too long to close
 	setTimeout(() => {
-		console.error('Forcing shutdown after timeout');
+		console.error("Forcing shutdown after timeout");
 		process.exit(1);
 	}, 25000);
 });

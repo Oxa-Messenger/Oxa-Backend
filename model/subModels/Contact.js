@@ -13,7 +13,7 @@ const contactSchema = new mongoose.Schema(
 		},
 		alias: { type: String },
 	},
-	{ _id: false }
+	{ _id: false },
 );
 
 module.exports = contactSchema;

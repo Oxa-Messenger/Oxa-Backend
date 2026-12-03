@@ -29,7 +29,7 @@ module.exports = (io) => {
 			if (!userId) {
 				console.warn(
 					"register called with missing userId from socket",
-					socket.id
+					socket.id,
 				);
 				return socket.emit("registered", {
 					ok: false,
@@ -59,12 +59,13 @@ module.exports = (io) => {
 			socket.data.userId = currentUserId;
 
 			try {
-				const user = await User.findById(currentUserId).select("contact");
+				const user =
+					await User.findById(currentUserId).select("contact");
 				const myContacts = user?.contact || [];
 
 				const onlineCids = myContacts
-					.map(c => c.user.toString())
-					.filter(cid => users.has(cid));
+					.map((c) => c.user.toString())
+					.filter((cid) => users.has(cid));
 
 				let myMutualOnlineContacts = [];
 
@@ -75,10 +76,12 @@ module.exports = (io) => {
 					*/
 					const mutualUsers = await User.find({
 						_id: { $in: onlineCids },
-						"contact.user": currentUserId
+						"contact.user": currentUserId,
 					}).select("_id");
 
-					myMutualOnlineContacts = mutualUsers.map(u => u._id.toString());
+					myMutualOnlineContacts = mutualUsers.map((u) =>
+						u._id.toString(),
+					);
 
 					myMutualOnlineContacts.forEach((cid) => {
 						const recipientSocketId = users.get(cid);
@@ -91,7 +94,6 @@ module.exports = (io) => {
 				}
 
 				socket.emit("users_list", { users: myMutualOnlineContacts });
-
 			} catch (err) {
 				console.error("Error in mutual contact registration:", err);
 				socket.emit("users_list", { users: [] });
@@ -219,10 +221,10 @@ module.exports = (io) => {
 		};
 
 		socket.on("webrtc-offer", (data) =>
-			forwardSignal("webrtc-offer", data)
+			forwardSignal("webrtc-offer", data),
 		);
 		socket.on("webrtc-answer", (data) =>
-			forwardSignal("webrtc-answer", data)
+			forwardSignal("webrtc-answer", data),
 		);
 		socket.on("webrtc-ice", (data) => forwardSignal("webrtc-ice", data));
 
@@ -248,12 +250,12 @@ module.exports = (io) => {
 						}
 					});
 					console.log(
-						`User ${me} went offline. Notified online contacts.`
+						`User ${me} went offline. Notified online contacts.`,
 					);
 				} catch (err) {
 					console.error(
 						"Error notifying contacts on disconnect:",
-						err
+						err,
 					);
 				}
 			}

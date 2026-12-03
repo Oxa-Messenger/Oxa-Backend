@@ -6,7 +6,10 @@
 	"scripts": {
 		"test": "jest --detectOpenHandles --forceExit",
 		"start": "node index.js",
-		"dev": "nodemon index.js"
+		"dev": "nodemon index.js",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
+		"format": "prettier --write \"**/*.*\""
 	},
 	"keywords": [
 		"chat",
@@ -48,6 +51,7 @@
 	},
 	"devDependencies": {
 		"jest": "^29.7.0",
+		"prettier": "3.10.2",
 		"supertest": "^7.2.2"
 	}
 }

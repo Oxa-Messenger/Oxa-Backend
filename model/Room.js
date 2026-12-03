@@ -16,7 +16,7 @@ const roomSchema = new mongoose.Schema(
 			immutable: true,
 		},
 	},
-	{ collection: "rooms" }
+	{ collection: "rooms" },
 );
 
 module.exports = mongoose.model("Room", roomSchema);

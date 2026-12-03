@@ -7,7 +7,7 @@ const accountSessionSchema = new mongoose.Schema(
 	},
 	{
 		_id: false,
-	}
+	},
 );
 
 module.exports = accountSessionSchema;

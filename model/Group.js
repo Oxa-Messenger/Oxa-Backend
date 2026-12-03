@@ -17,7 +17,7 @@ const groupSchema = mongoose.Schema(
 		allowPinning: { type: Boolean, default: true },
 		createdAt: { type: Date, default: Date.now },
 	},
-	{ collection: "groups" }
+	{ collection: "groups" },
 );
 
 module.exports = mongoose.model("Group", groupSchema);

@@ -35,7 +35,7 @@ The backend is intentionally thin and restricted:
 
 ## Project Structure
 
-```
+```bash
 ├── config/
 │   └── config.js               # Centralised env var config
 ├── middleware/
@@ -228,7 +228,7 @@ Runs the Jest test suite with `--detectOpenHandles` and `--forceExit`.
 
 ## Architecture
 
-```
+```bash
 Client A ──► Backend (Auth + Signaling + Presence) ◄── Client B
          └──────────────────────────────────────────┘
                   Direct WebRTC (P2P, Encrypted)
@@ -240,4 +240,4 @@ The backend helps establish connections. All actual communication is peer-to-pee
 
 ## Author
 
-**Abdullah Amir**
+### Abdullah Amir
