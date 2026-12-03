@@ -1,6 +1,7 @@
 require("dotenv").config();
 const mongoose = require("mongoose");
 const config = require("./config/config");
+const User = require("./model/User");
 
 mongoose.connect(config.MONGO_URI);
 const databaseConnection = mongoose.connection;

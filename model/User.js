@@ -19,7 +19,7 @@ const userSchema = new mongoose.Schema(
 			match: [/^[a-zA-Z0-9_]+$/, "Invalid username format"],
 			trim: true,
 			minLength: 5,
-			maxLength: 20
+			maxLength: 20,
 		},
 		email: {
 			type: String,
@@ -31,7 +31,7 @@ const userSchema = new mongoose.Schema(
 				/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,})+$/,
 				"Please fill a valid email address",
 			],
-			trim: true
+			trim: true,
 		},
 		password: { type: String, required: true, minlength: 8, select: false },
 		country: { type: String, default: null, trim: true },
@@ -63,7 +63,7 @@ const userSchema = new mongoose.Schema(
 		reportBlacklist: ReportedUser,
 		contact: [Contact],
 	},
-	{ collection: "users" }
+	{ collection: "users" },
 );
 
 // Middleware to hash password before saving

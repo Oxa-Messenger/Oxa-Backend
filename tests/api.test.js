@@ -7,7 +7,7 @@ global.fetch = jest.fn(() =>
 				{ urls: "stun:stun1.l.google.com:19302" },
 				{ urls: "stun:stun2.l.google.com:19302" },
 			]),
-	})
+	}),
 );
 
 // Mock nodemailer
@@ -176,11 +176,11 @@ describe("Oxa Backend Comprehensive Test Suite", () => {
 			expect(res.statusCode).toBe(200);
 			expect(res.body.message).toHaveProperty(
 				"email",
-				TEST_USER.email.toLowerCase()
+				TEST_USER.email.toLowerCase(),
 			);
 			expect(res.body.message).toHaveProperty(
 				"username",
-				TEST_USER.username
+				TEST_USER.username,
 			);
 		});
 
@@ -194,7 +194,7 @@ describe("Oxa Backend Comprehensive Test Suite", () => {
 
 		it("15. GET /ice-servers - Should fail if Unauthenticated", async () => {
 			const res = await request(app).get(
-				"/user/sensitive-stuff/ice-servers"
+				"/user/sensitive-stuff/ice-servers",
 			);
 			expect(res.statusCode).toBe(401);
 		});
@@ -355,7 +355,7 @@ describe("Oxa Backend Comprehensive Test Suite", () => {
 				.send({
 					email: TEST_USER.email,
 					resetPin: resetPin,
-					password: "NewPassword456!"
+					password: "NewPassword456!",
 				});
 
 			expect(res.statusCode).toBe(400);
@@ -381,7 +381,7 @@ describe("Oxa Backend Comprehensive Test Suite", () => {
 				.send({
 					email: TEST_USER.email,
 					resetPin: resetPin,
-					password: "NewPassword456!"
+					password: "NewPassword456!",
 				});
 
 			expect(res.statusCode).toBe(200);

@@ -87,7 +87,7 @@ router.post(
 			console.error("Login error:", error);
 			res.status(500).json();
 		}
-	}
+	},
 );
 
 // Logout
@@ -124,11 +124,11 @@ router.get("/home", authmiddleware, async (req, res) => {
 				(req.user.joinedCommunities || []).map((community) =>
 					typeof community === "object" && community._id
 						? community._id
-						: community
+						: community,
 				) || [],
 			joinedGroups:
 				(req.user.joinedGroups || []).map((group) =>
-					typeof group === "object" && group._id ? group._id : group
+					typeof group === "object" && group._id ? group._id : group,
 				) || [],
 			contacts: (req.user.contact || []).map((contact) => ({
 				user: contact.user,

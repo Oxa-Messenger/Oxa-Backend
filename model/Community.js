@@ -23,7 +23,7 @@ const communitySchema = new mongoose.Schema(
 			immutable: true,
 		},
 	},
-	{ collection: "communities" }
+	{ collection: "communities" },
 );
 
 module.exports = mongoose.model("Community", communitySchema);

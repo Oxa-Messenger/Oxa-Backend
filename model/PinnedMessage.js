@@ -8,7 +8,7 @@ const pinnedMessageSchema = mongoose.Schema(
 		timestamp: { type: Date, required: true },
 		isPinned: { type: Boolean, default: true },
 	},
-	{ collection: "pinnedMessages" }
+	{ collection: "pinnedMessages" },
 );
 
 module.exports = mongoose.module("PinnedMessage", pinnedMessageSchema);
