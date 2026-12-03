@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const accountSessionSchema = new mongoose.Schema(
 	{
@@ -10,4 +10,4 @@ const accountSessionSchema = new mongoose.Schema(
 	},
 );
 
-module.exports = accountSessionSchema;
+export default accountSessionSchema;

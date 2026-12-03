@@ -1,5 +1,5 @@
-const mongoose = require("mongoose");
-const participantSchema = require("./subModels/Participant");
+import mongoose from "mongoose";
+import participantSchema from "./subModels/Participant.js";
 
 const roomSchema = new mongoose.Schema(
 	{
@@ -19,4 +19,4 @@ const roomSchema = new mongoose.Schema(
 	{ collection: "rooms" },
 );
 
-module.exports = mongoose.model("Room", roomSchema);
+export default mongoose.model("Room", roomSchema);

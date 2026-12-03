@@ -1,4 +1,4 @@
-const rateLimit = require("express-rate-limit");
+import rateLimit from "express-rate-limit";
 
 const loginLimiter = rateLimit({
 	windowMs: 15 * 60 * 1000,
@@ -16,4 +16,4 @@ const loginLimiter = rateLimit({
 	legacyHeaders: false,
 });
 
-module.exports = { LoginL: loginLimiter };
+export { loginLimiter as LoginL };

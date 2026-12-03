@@ -1,19 +1,17 @@
-const express = require("express");
-const nodemailer = require("nodemailer");
-const crypto = require("crypto");
-const router = express.Router();
-
-const {
+import express from "express";
+import nodemailer from "nodemailer";
+import { randomInt } from "node:crypto";
+import {
 	forgotPasswordValidator,
 	resetPasswordValidator,
-} = require("../validators/authValidator");
-const { validate } = require("../middleware/validationMiddleware");
-const config = require("../config/config");
-const {
-	forgotPasswordLimiter,
-} = require("../validators/forgotPasswordLimiter");
-const { resetPasswordLimiter } = require("../validators/resetPasswordLimiter");
-const User = require("../model/User");
+} from "../validators/authValidator.js";
+import { validate } from "../middleware/validationMiddleware.js";
+import config from "../config/config.js";
+import { forgotPasswordLimiter } from "../validators/forgotPasswordLimiter.js";
+import { resetPasswordLimiter } from "../validators/resetPasswordLimiter.js";
+import User from "../model/User.js";
+
+const router = express.Router();
 
 // ==========================================
 // In-Memory Token Store (Dynamic Hash Map)
@@ -64,7 +62,7 @@ router.post(
 			}
 
 			// 2. Generate Cryptographically Secure 5-Digit PIN
-			const pin = crypto.randomInt(10000, 100000).toString();
+			const pin = randomInt(10000, 100000).toString();
 
 			// 3. Store/Overwrite in Hash Map ($O(1) operation)
 			tokenStore.set(email, {
@@ -142,4 +140,4 @@ router.post(
 	},
 );
 
-module.exports = { resetPasswordRoutes: router };
+export { router as resetPasswordRoutes };

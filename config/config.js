@@ -9,4 +9,4 @@ const config = {
 	ICE_SERVERS_API_KEY: process.env.ICE_SERVER_API_KEY,
 };
 
-module.exports = config;
+export default config;

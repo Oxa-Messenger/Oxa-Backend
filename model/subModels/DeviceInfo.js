@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const deviceInfoSchema = new mongoose.Schema(
 	{
@@ -11,4 +11,4 @@ const deviceInfoSchema = new mongoose.Schema(
 	},
 );
 
-module.exports = deviceInfoSchema;
+export default deviceInfoSchema;

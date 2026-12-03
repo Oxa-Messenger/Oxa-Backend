@@ -1,6 +1,6 @@
-const { body } = require("express-validator");
+import { body } from "express-validator";
 
-exports.signupValidator = [
+export const signupValidator = [
 	body("email").isEmail().toLowerCase().notEmpty(),
 	body("password")
 		.isString()
@@ -10,7 +10,7 @@ exports.signupValidator = [
 	body("username").optional().isString().isLength({ min: 5, max: 20 }),
 ];
 
-exports.loginValidator = [
+export const loginValidator = [
 	body("identifier").isString().notEmpty(),
 	body("password")
 		.isString()
@@ -19,11 +19,11 @@ exports.loginValidator = [
 		.matches(/^[\x20-\x7E]+$/),
 ];
 
-exports.forgotPasswordValidator = [
+export const forgotPasswordValidator = [
 	body("email").isEmail().toLowerCase().notEmpty(),
 ];
 
-exports.resetPasswordValidator = [
+export const resetPasswordValidator = [
 	body("resetPin").isNumeric().isLength({ min: 5, max: 5 }).notEmpty(),
 	body("password")
 		.isString()

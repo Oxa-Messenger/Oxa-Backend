@@ -1,5 +1,5 @@
-const mongoose = require("mongoose");
-const participantSchema = require("./subModels/Participant");
+import mongoose from "mongoose";
+import participantSchema from "./subModels/Participant.js";
 
 const groupSchema = mongoose.Schema(
 	{
@@ -20,4 +20,4 @@ const groupSchema = mongoose.Schema(
 	{ collection: "groups" },
 );
 
-module.exports = mongoose.model("Group", groupSchema);
+export default mongoose.model("Group", groupSchema);

@@ -1,7 +1,8 @@
-const express = require("express");
+import express from "express";
+import { authmiddleware } from "../middleware/jwtAuthMiddleware.js";
+import config from "../config/config.js";
+
 const router = express.Router();
-const { authmiddleware } = require("../middleware/jwtAuthMiddleware");
-const config = require("../config/config");
 
 // Endpoints##################################
 
@@ -21,4 +22,4 @@ router.get("/ice-servers", authmiddleware, async (req, res) => {
 	}
 });
 
-module.exports = router;
+export default router;
