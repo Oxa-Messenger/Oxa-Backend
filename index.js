@@ -1,12 +1,14 @@
-require("dotenv").config();
+import "dotenv/config";
 
-const express = require("express");
-const http = require("http");
-const cors = require("cors");
-const { Server } = require("socket.io");
-require("./database");
-const config = require("./config/config");
-const { jwtAuthSocket } = require("./middleware/jwtAuthMiddleware");
+import express from "express";
+import http from "http";
+import cors from "cors";
+import { Server } from "socket.io";
+import "./database.js";
+import config from "./config/config.js";
+import { jwtAuthSocket } from "./middleware/jwtAuthMiddleware.js";
+import userRoutes from "./routes/userRoutes.js";
+import socketHandler from "./socketHandler.js";
 
 const app = express();
 const server = http.createServer(app);
@@ -21,11 +23,21 @@ app.use((req, res, next) => {
 	console.log(
 		`[${new Date().toLocaleString()}] Request to ${req.originalUrl}`,
 	);
+	console.log(
+		`[${new Date().toLocaleString()}] Request to ${req.originalUrl}`,
+	);
 	next();
 });
 
+app.use((err, req, res, next) => {
+	if (err instanceof SyntaxError && err.status === 400 && "body" in err) {
+		return res.status(400).json();
+	}
+
+	return next(err);
+});
+
 // Routes
-const userRoutes = require("./routes/userRoutes");
 app.use("/user", userRoutes);
 
 // Socket.IO
@@ -40,14 +52,20 @@ io.use((socket, next) => {
 	console.log(
 		`[${new Date().toLocaleString()}] Incoming socket connection: ${socket.id}`,
 	);
+	console.log(
+		`[${new Date().toLocaleString()}] Incoming socket connection: ${socket.id}`,
+	);
 	jwtAuthSocket(socket, next);
 });
 
-require("./socketHandler")(io);
+socketHandler(io);
 
 // Start Server
 const PORT = config.PORT;
-server.listen(PORT, "0.0.0.0", () =>
+server.listen(
+	PORT,
+	"0.0.0.0",
+	() => console.log(`Server is listening on PORT ${PORT}`),
 	console.log(`Server is listening on PORT ${PORT}`),
 );
 
@@ -77,4 +95,4 @@ process.on("SIGTERM", () => {
 	}, 25000);
 });
 
-module.exports = server;
+export default server;

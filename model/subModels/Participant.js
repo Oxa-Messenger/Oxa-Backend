@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const participantSchema = new mongoose.Schema({
 	user: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
@@ -6,4 +6,4 @@ const participantSchema = new mongoose.Schema({
 	isMuted: { type: Boolean, default: false },
 });
 
-module.exports = participantSchema;
+export default participantSchema;

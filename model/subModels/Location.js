@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const locationSchema = new mongoose.Schema(
 	{
@@ -8,4 +8,4 @@ const locationSchema = new mongoose.Schema(
 	{ _id: false },
 );
 
-module.exports = locationSchema;
+export default locationSchema;

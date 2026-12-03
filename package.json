@@ -2,9 +2,10 @@
 	"name": "oxa",
 	"version": "1.0.0",
 	"description": "Backend server for Oxa - a sercure, RAM-based real-time messaging app focused on privacy and  ephemeral chats mechanism.",
+	"type": "module",
 	"main": "index.js",
 	"scripts": {
-		"test": "jest --detectOpenHandles --forceExit",
+		"test": "node --experimental-vm-modules node_modules/.bin/jest --detectOpenHandles --forceExit",
 		"start": "node index.js",
 		"dev": "nodemon index.js",
 		"lint": "eslint .",
@@ -30,28 +31,35 @@
 		"cookie-parser": "^1.4.7",
 		"cors": "^2.8.5",
 		"crypto": "^1.0.1",
-		"dotenv": "^17.2.1",
+		"dotenv": "^18.0.10",
 		"express": "^5.1.0",
 		"express-rate-limit": "^8.2.1",
 		"express-validator": "^7.3.1",
 		"helmet": "^8.1.0",
 		"jsonwebtoken": "^9.0.2",
-		"mongoose": "^8.16.5",
+		"mongoose": "^9.13.2",
 		"morgan": "^1.10.1",
 		"multer": "^2.0.2",
-		"nodemailer": "^7.0.5",
+		"nodemailer": "^10.6.3",
 		"nodemon": "^3.1.10",
 		"passport": "^0.7.0",
 		"passport-local": "^1.0.0",
 		"qrcode": "^1.5.4",
 		"socket.io": "^4.8.1",
-		"uuid": "^11.1.0",
+		"uuid": "^14.0.3",
 		"validator": "^13.15.15",
 		"ws": "^8.18.3"
 	},
 	"devDependencies": {
-		"jest": "^29.7.0",
+		"jest": "^30.5.2",
 		"prettier": "3.10.2",
 		"supertest": "^7.2.2"
+	},
+	"jest": {
+		"transform": {}
+	},
+	"allowScripts": {
+		"@parcel/watcher@2.6.0": true,
+		"bcrypt@6.0.0": true
 	}
 }

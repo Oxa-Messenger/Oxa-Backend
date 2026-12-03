@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const reportedUserSchema = new mongoose.Schema(
 	{
@@ -16,4 +16,4 @@ const reportedUserSchema = new mongoose.Schema(
 	},
 );
 
-module.exports = reportedUserSchema;
+export default reportedUserSchema;

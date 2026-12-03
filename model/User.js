@@ -1,12 +1,11 @@
-const mongoose = require("mongoose");
-const DeviceInfo = require("./subModels/DeviceInfo");
-const AccountSession = require("./subModels/AccountSession");
-const Settings = require("./subModels/Settings");
-const ReportedUser = require("./subModels/ReportedUser");
-const Contact = require("./subModels/Contact");
-const bcrypt = require("bcrypt");
-const { validate } = require("uuid");
-const config = require("./../config/config");
+import mongoose from "mongoose";
+import DeviceInfo from "./subModels/DeviceInfo.js";
+import AccountSession from "./subModels/AccountSession.js";
+import Settings from "./subModels/Settings.js";
+import ReportedUser from "./subModels/ReportedUser.js";
+import Contact from "./subModels/Contact.js";
+import bcrypt from "bcrypt";
+import config from "./../config/config.js";
 
 const userSchema = new mongoose.Schema(
 	{
@@ -67,17 +66,15 @@ const userSchema = new mongoose.Schema(
 );
 
 // Middleware to hash password before saving
-userSchema.pre("save", async function (next) {
+userSchema.pre("save", async function () {
 	try {
 		if (this.isModified("password")) {
 			const saltRounds = parseInt(config.SALT_ROUNDS);
 			this.password = await bcrypt.hash(this.password, saltRounds);
 		}
 	} catch (err) {
-		return next(err);
+		throw err;
 	}
-
-	next();
 });
 
 // Method to compare a given password with the stored hashed password
@@ -92,4 +89,4 @@ userSchema.methods.comparePassword = async function (candidatePassword) {
 
 const User = mongoose.models.User || mongoose.model("User", userSchema);
 
-module.exports = User;
+export default User;

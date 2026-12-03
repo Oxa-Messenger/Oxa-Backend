@@ -1,4 +1,4 @@
-const rateLimit = require("express-rate-limit");
+import rateLimit from "express-rate-limit";
 
 const resetPasswordLimiter = rateLimit({
 	windowMs: 15 * 60 * 1000,
@@ -10,10 +10,11 @@ const resetPasswordLimiter = rateLimit({
 		res.status(options.statusCode).json({
 			success: false,
 			error: `Too many attempts. Try again in ${minutes} minutes.`,
+			error: `Too many attempts. Try again in ${minutes} minutes.`,
 		});
 	},
 	standardHeaders: true,
 	legacyHeaders: false,
 });
 
-module.exports = { resetPasswordLimiter };
+export { resetPasswordLimiter };

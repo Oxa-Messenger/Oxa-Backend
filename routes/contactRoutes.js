@@ -1,7 +1,8 @@
-const express = require("express");
+import express from "express";
+import { authmiddleware } from "./../middleware/jwtAuthMiddleware.js";
+import User from "./../model/User.js";
+
 const router = express.Router();
-const { authmiddleware } = require("./../middleware/jwtAuthMiddleware");
-const User = require("./../model/User");
 
 // Endpoints##################################
 
@@ -9,7 +10,8 @@ const User = require("./../model/User");
 router.post("/add", authmiddleware, async (req, res) => {
 	try {
 		const { identifier } = req.body; // email or username
-		if (!identifier) return res.status(400).json();
+		if (typeof identifier !== "string" || !identifier.trim())
+			return res.status(400).json();
 
 		const otherUser = await User.findOne({
 			$or: [
@@ -95,4 +97,4 @@ router.delete("/delete", authmiddleware, async (req, res) => {
 	}
 });
 
-module.exports = router;
+export default router;

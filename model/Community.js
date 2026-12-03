@@ -1,6 +1,6 @@
-const mongoose = require("mongoose");
-const LocationSchema = require("./subModels/Location");
-const participantSchema = require("./subModels/Participant");
+import mongoose from "mongoose";
+import LocationSchema from "./subModels/Location.js";
+import participantSchema from "./subModels/Participant.js";
 
 const communitySchema = new mongoose.Schema(
 	{
@@ -26,4 +26,4 @@ const communitySchema = new mongoose.Schema(
 	{ collection: "communities" },
 );
 
-module.exports = mongoose.model("Community", communitySchema);
+export default mongoose.model("Community", communitySchema);

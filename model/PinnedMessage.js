@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const pinnedMessageSchema = mongoose.Schema(
 	{
@@ -11,4 +11,4 @@ const pinnedMessageSchema = mongoose.Schema(
 	{ collection: "pinnedMessages" },
 );
 
-module.exports = mongoose.module("PinnedMessage", pinnedMessageSchema);
+export default mongoose.model("PinnedMessage", pinnedMessageSchema);

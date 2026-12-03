@@ -1,20 +1,20 @@
-const express = require("express");
-const router = express.Router();
-
-const User = require("./../model/User");
-const {
+import express from "express";
+import User from "./../model/User.js";
+import {
 	authmiddleware,
 	generateToken,
-} = require("./../middleware/jwtAuthMiddleware");
-const contactRoutes = require("./contactRoutes");
-const sensitiveStuff = require("./sensitiveStuff");
-const { resetPasswordRoutes } = require("./resetPasswordRoutes");
-const {
+} from "./../middleware/jwtAuthMiddleware.js";
+import contactRoutes from "./contactRoutes.js";
+import sensitiveStuff from "./sensitiveStuff.js";
+import { resetPasswordRoutes } from "./resetPasswordRoutes.js";
+import {
 	signupValidator,
 	loginValidator,
-} = require("../validators/authValidator");
-const { validate } = require("../middleware/validationMiddleware");
-const { LoginL } = require("../validators/loginLimiter");
+} from "../validators/authValidator.js";
+import { validate } from "../middleware/validationMiddleware.js";
+import { LoginL } from "../validators/loginLimiter.js";
+
+const router = express.Router();
 
 // Endpoints##################################
 
@@ -145,4 +145,4 @@ router.get("/home", authmiddleware, async (req, res) => {
 	}
 });
 
-module.exports = router;
+export default router;

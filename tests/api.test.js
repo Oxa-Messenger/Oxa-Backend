@@ -1,3 +1,5 @@
+import { jest, describe, it, expect, beforeAll, afterAll } from "@jest/globals";
+
 // Mock the global fetch ICE_SERVERS API call
 global.fetch = jest.fn(() =>
 	Promise.resolve({
@@ -10,18 +12,20 @@ global.fetch = jest.fn(() =>
 	}),
 );
 
-// Mock nodemailer
+// Mock nodemailer — must use unstable_mockModule before any dynamic import in ESM
 const mockSendMail = jest.fn().mockResolvedValue(true);
-jest.mock("nodemailer", () => ({
-	createTransport: jest.fn(() => ({
-		sendMail: mockSendMail,
-	})),
+jest.unstable_mockModule("nodemailer", () => ({
+	default: {
+		createTransport: jest.fn(() => ({
+			sendMail: mockSendMail,
+		})),
+	},
 }));
 
-const nodemailer = require("nodemailer");
-const request = require("supertest");
-const mongoose = require("mongoose");
-const app = require("../index"); // Importing the server instance
+// Dynamic imports must come after jest.unstable_mockModule calls
+const { default: request } = await import("supertest");
+const { default: mongoose } = await import("mongoose");
+const { default: app } = await import("../index.js");
 
 // Global configuration for the test environment
 jest.setTimeout(30000);
@@ -32,13 +36,11 @@ const TIMESTAMP = Date.now();
 const TEST_USER = {
 	username: `user_${TIMESTAMP.toString().slice(-8)}`,
 	email: `tes.t_${TIMESTAMP}@example.com`,
-	email: `tes.t_${TIMESTAMP}@example.com`,
 	password: "Password123!",
 };
 
 const CONTACT_USER = {
 	username: `cont_${TIMESTAMP.toString().slice(-8)}`,
-	email: `contac.t_${TIMESTAMP}@example.com`,
 	email: `contac.t_${TIMESTAMP}@example.com`,
 	password: "Password123!",
 };
@@ -61,7 +63,6 @@ afterAll(async () => {
 		await mongoose.connection.db.dropDatabase();
 	}
 	await mongoose.disconnect();
-	await mongoose.disconnect();
 });
 
 describe("Oxa Backend Comprehensive Test Suite", () => {
@@ -81,7 +82,6 @@ describe("Oxa Backend Comprehensive Test Suite", () => {
 				.post("/user/auth/signup")
 				.send({
 					...TEST_USER,
-					email: "bad-ema.il-format",
 					email: "bad-ema.il-format",
 				});
 			expect(res.statusCode).toBe(400);
@@ -166,7 +166,7 @@ describe("Oxa Backend Comprehensive Test Suite", () => {
 			const res = await request(app)
 				.get("/user/home")
 				.set("Authorization", "Bearer invalid_token_string");
-			expect(res.statusCode).toBe(500); // Current middleware crashes on malformed JWT
+			expect(res.statusCode).toBe(401);
 		});
 
 		it("13. GET /home - Should return user profile data", async () => {

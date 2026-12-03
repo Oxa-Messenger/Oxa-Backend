@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const contactSchema = new mongoose.Schema(
 	{
@@ -16,4 +16,4 @@ const contactSchema = new mongoose.Schema(
 	{ _id: false },
 );
 
-module.exports = contactSchema;
+export default contactSchema;

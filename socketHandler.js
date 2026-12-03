@@ -1,7 +1,7 @@
-const { v4: uuidv4 } = require("uuid");
-const User = require("./model/User");
+import { v4 as uuidv4 } from "uuid";
+import User from "./model/User.js";
 
-module.exports = (io) => {
+export default (io) => {
 	// userId -> socketId
 	const users = new Map();
 	// userId -> Set<roomId>

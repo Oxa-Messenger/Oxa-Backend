@@ -1,7 +1,7 @@
-require("dotenv").config();
-const mongoose = require("mongoose");
-const config = require("./config/config");
-const User = require("./model/User");
+import "dotenv/config";
+import mongoose from "mongoose";
+import config from "./config/config.js";
+import User from "./model/User.js";
 
 mongoose.connect(config.MONGO_URI);
 const databaseConnection = mongoose.connection;
@@ -23,4 +23,4 @@ databaseConnection.on("error", (error) => {
 	console.log(`Error connecting to MongoDB: ${error}`);
 });
 
-module.exports = databaseConnection;
+export default databaseConnection;
